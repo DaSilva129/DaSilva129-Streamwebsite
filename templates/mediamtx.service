@@ -1,0 +1,21 @@
+[Unit]
+Description=MediaMTX (serveur de streaming RTMP vers HLS)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=mediamtx
+Group=mediamtx
+WorkingDirectory=/opt/mediamtx
+ExecStart=/opt/mediamtx/mediamtx /opt/mediamtx/mediamtx.yml
+Restart=always
+RestartSec=3
+LimitNOFILE=65535
+# Durcissement : le service n'écrit rien sur le disque et n'a pas besoin de /home
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
